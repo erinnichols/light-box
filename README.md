@@ -65,7 +65,7 @@ You need a USB **data** cable, Chrome or Edge on a computer, and your backup fil
 6. Restarting may change the Wi-Fi name to the one in your backup. Passwords aren't in the backup, so set your AP password and home Wi-Fi again (2.4 GHz only).
 7. Unplug USB and reconnect the power supply.
 
-No personal backup? Start from the files in `configuration/template/` and change the name.
+No personal backup? Start from the two files in `configuration/template/`. Replace every `[name]`, `[Name]` and `[NAME]` first, then add your Wi-Fi (and location, if you want it) after restoring.
 
 There's a printable card in `docs/quick-start.html`.
 
