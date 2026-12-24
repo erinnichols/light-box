@@ -2,9 +2,13 @@
 
 A sound-reactive 8×32 LED sign running [WLED](https://kno.wled.ge/). This repo is everything you need to fix it, re-flash it, or change it.
 
-<!-- Add a photo of the finished sign here -->
+![Front of the finished sign](media/front.jpg)
 
 ## Buttons
+
+<img src="media/switches.gif" alt="Clicking the two switches" width="480">
+
+[Watch with sound](media/switches.mp4) to hear the clicks.
 
 | Button | Click | Hold | Double click |
 | --- | --- | --- | --- |
@@ -30,6 +34,20 @@ A sound-reactive 8×32 LED sign running [WLED](https://kno.wled.ge/). This repo 
 | Mic SCK / WS / SD | 14 / 15 / 17 |
 | SW1 / SW2 | 18 / 19 |
 | Dummy button 0 (nothing connected) | 21 |
+
+## Inside the box
+
+| Top view | Close-up |
+| --- | --- |
+| ![Control box from above](media/box-top.jpg) | ![Microphone, terminal block and wiring](media/box-closeup.jpg) |
+
+| Inline fuse holder | 5-pin matrix connector |
+| --- | --- |
+| <img src="media/fuse-holder.jpg" alt="Inline fuse holder pulled out of the box" width="360"> | <img src="media/matrix-connector.jpg" alt="5-pin connector to the matrix" width="360"> |
+
+| Switches | Power jack |
+| --- | --- |
+| ![The two switches on the side of the box](media/switches.jpg) | ![Panel-mount power jack](media/power-jack.jpg) |
 
 ## Schematic
 
