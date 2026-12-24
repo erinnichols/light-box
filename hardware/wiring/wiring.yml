@@ -1,0 +1,62 @@
+# DRAFT: verify every connection against the real build
+options:
+  fontname: sans-serif
+connectors:
+  J1:
+    type: DC-099 panel jack 5.5x2.5mm
+    pinlabels: [5V, GND]
+  WAGO_PWR_IN:
+    type: WAGO inline, jack to fuse
+    pinlabels: [in, out]
+  F1:
+    type: Inline fuse 3A
+    pinlabels: [IN, OUT]
+  WAGO_5V:
+    type: WAGO lever nut, 5V
+    notes: All ports are common
+    pinlabels: [from fuse, matrix 1, matrix 2, controller]
+  WAGO_GND:
+    type: WAGO lever nut, GND
+    notes: All ports are common
+    pinlabels: [from jack, matrix 1, matrix 2, controller]
+  WAGO_DATA:
+    type: WAGO inline, data
+    pinlabels: [from matrix, to board]
+  U1:
+    type: Controller perfboard
+    pinlabels: [TB 5V, TB DATA, TB GND, GPIO18, GPIO19, GND]
+    notes: TB = 3-pin terminal block
+  SW:
+    type: MX switch breakout
+    pinlabels: [SW1, SW2, GND]
+  X1:
+    type: JST-SM 5-pin
+    pinlabels: [5V, 5V, GND, GND, DATA]
+  M1:
+    type: WS2812B matrix 8x32
+    notes: Check polarity against the silkscreen
+    pinlabels: [DIN +5V, injection +5V, DIN GND, injection GND, DIN]
+cables:
+  W_jw: {colors: [RD]}
+  W_wf: {colors: [RD]}
+  W_fw: {colors: [RD]}
+  W_jg: {colors: [BK]}
+  W_5v: {colors: [RD, RD]}
+  W_gnd: {colors: [BK, BK]}
+  W_dj: {colors: [GN]}
+  W_tb: {colors: [RD, GN, BK]}
+  W_sw: {colors: [YE, BU, BK]}
+  W_m: {colors: [RD, RD, BK, BK, GN]}
+connections:
+  - [J1: [1], W_jw: [1], WAGO_PWR_IN: [1]]
+  - [WAGO_PWR_IN: [2], W_wf: [1], F1: [1]]
+  - [F1: [2], W_fw: [1], WAGO_5V: [1]]
+  - [J1: [2], W_jg: [1], WAGO_GND: [1]]
+  - [WAGO_5V: [2, 3], W_5v: [1, 2], X1: [1, 2]]
+  - [WAGO_GND: [2, 3], W_gnd: [1, 2], X1: [3, 4]]
+  - [X1: [5], W_dj: [1], WAGO_DATA: [1]]
+  - [WAGO_5V: [4], W_tb: [1], U1: [1]]
+  - [WAGO_GND: [4], W_tb: [3], U1: [3]]
+  - [WAGO_DATA: [2], W_tb: [2], U1: [2]]
+  - [U1: [4, 5, 6], W_sw: [1, 2, 3], SW: [1, 2, 3]]
+  - [X1: [1, 2, 3, 4, 5], W_m: [1, 2, 3, 4, 5], M1: [1, 2, 3, 4, 5]]

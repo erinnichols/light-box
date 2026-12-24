@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Light box quick start</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  body { font: 11.5pt/1.4 system-ui, sans-serif; max-width: 7.5in; margin: 0 auto; color: #000; }
+  h1 { font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-size: 13pt; margin: 14px 0 4px; border-bottom: 1px solid #000; }
+  ol, ul { margin: 4px 0; padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #888; padding: 3px 8px; text-align: left; }
+  .top { display: flex; gap: 20px; }
+  .qr { width: 2in; height: 2in; flex: none; border: 2px dashed #888; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+  .qr img { max-width: 100%; max-height: 100%; }
+  @media print { .screen { display: none; } .qr.filled { border: 0; } }
+</style>
+<p class="screen"><em>Click the dashed box to add a QR image, click the name to edit it, then print. Nothing is saved or uploaded.</em></p>
+<div class="top">
+  <div>
+    <h1><span contenteditable="true">NAME</span>'s light box</h1>
+    <ol>
+      <li>Plug it in. It works with no Wi-Fi at all.</li>
+      <li>To control it, scan the code to join the sign's Wi-Fi.</li>
+      <li>Open <strong>http://4.3.2.1</strong> in your browser. Your phone may warn there's no internet: stay connected.</li>
+    </ol>
+  </div>
+  <label class="qr"><span>Add Wi-Fi<br>QR code</span><input type="file" accept="image/*" hidden></label>
+</div>
+
+<h2>Buttons</h2>
+<table>
+  <tr><th>Button</th><th>Click</th><th>Hold</th><th>Double click</th></tr>
+  <tr><td>Left</td><td>On / off</td><td>Brightness down</td><td>Previous palette</td></tr>
+  <tr><td>Right</td><td>Next preset</td><td>Brightness up</td><td>Next palette</td></tr>
+</table>
+
+<h2>Put it on your home Wi-Fi</h2>
+<p>At 4.3.2.1, go to Config, then the Wi-Fi settings, and enter your network name and password (2.4 GHz only). After that, the sign's own Wi-Fi (and the QR code) goes away. With your phone on the same home network, open <strong>http://sign-<span contenteditable="true">NAME</span>.local</strong>. If that doesn't load, try the WLED app, or find the sign's IP address in your router's device list.</p>
+
+<h2>Keep it happy</h2>
+<ul>
+  <li>Use the power supply it came with.</li>
+  <li>The USB port is inside the project box, so re-flashing means opening it. Unplug the power first: never have power and USB connected together.</li>
+  <li>Completely dead? Check the fuse. Replace it only with the 3 A spare.</li>
+  <li>Don't run it shut inside a cabinet or drawer.</li>
+</ul>
+
+<h2>Reset, repair and more ideas</h2>
+<p>Instructions are at <strong>github.com/erinnichols/light-box</strong></p>
+<script>
+  const input = document.querySelector("input");
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    img.alt = "Wi-Fi QR code";
+    const box = input.parentElement;
+    box.querySelector("span, img").replaceWith(img);
+    box.classList.add("filled");
+  });
+</script>
+</html>
