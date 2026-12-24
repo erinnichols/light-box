@@ -4,6 +4,8 @@ A sound-reactive 8×32 LED sign running [WLED](https://kno.wled.ge/). This repo 
 
 ![Front of the finished sign](media/front.jpg)
 
+<img src="media/demo.gif" alt="The sign running a name, patterns and a clock" width="480">
+
 ## Buttons
 
 <img src="media/switches.gif" alt="Clicking the two switches" width="480">
