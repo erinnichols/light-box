@@ -37,9 +37,9 @@ A sound-reactive 8×32 LED sign running [WLED](https://kno.wled.ge/). This repo 
 
 ## Inside the box
 
-| Top view | Close-up |
+| Top view | Microphone (for sound reactivity) |
 | --- | --- |
-| ![Control box from above](media/box-top.jpg) | ![Microphone, terminal block and wiring](media/box-closeup.jpg) |
+| ![Control box from above](media/box-top.jpg) | ![Close-up of the microphone that drives the sound-reactive effects](media/box-closeup.jpg) |
 
 | Inline fuse holder | 5-pin matrix connector |
 | --- | --- |
